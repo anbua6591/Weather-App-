@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weather App</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    background:linear-gradient(135deg,#74b9ff,#a29bfe);
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    width:350px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h1{
+    margin-bottom:20px;
+    color:#2d3436;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border:2px solid #74b9ff;
+    border-radius:10px;
+    outline:none;
+    margin-bottom:15px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#0984e3;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#0652dd;
+}
+
+.weather-info{
+    margin-top:20px;
+    line-height:2;
+}
+
+.weather-info h2{
+    color:#0984e3;
+}
+
+.error{
+    color:red;
+    margin-top:15px;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h1>🌦 Weather App</h1>
+
+    <input
+        type="text"
+        id="city"
+        placeholder="Enter City Name">
+
+    <button onclick="getWeather()">
+        Get Weather
+    </button>
+
+    <div id="weatherResult" class="weather-info"></div>
+</div>
+
+<script>
+
+async function getWeather(){
+
+    const city =
+    document.getElementById("city").value;
+
+    const apiKey =
+    "3db67156df233b88033df2a5156401ee";
+
+    const url =
+    `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
+
+    try{
+
+        const response =
+        await fetch(url);
+
+        const data =
+        await response.json();
+
+        if(data.cod != 200){
+
+            document.getElementById("weatherResult").innerHTML =
+            `<p class="error">City not found!</p>`;
+
+            return;
+        }
+
+        document.getElementById("weatherResult").innerHTML =
+        `
+        <h2>${data.name}</h2>
+
+        <p>🌡 Temperature:
+        <strong>${data.main.temp} °C</strong></p>
+
+        <p>💧 Humidity:
+        <strong>${data.main.humidity}%</strong></p>
+
+        <p>☁ Condition:
+        <strong>${data.weather[0].description}</strong></p>
+
+        <p>🌬 Wind Speed:
+        <strong>${data.wind.speed} m/s</strong></p>
+        `;
+
+    }
+    catch(error){
+
+        document.getElementById("weatherResult").innerHTML =
+        `<p class="error">Something went wrong!</p>`;
+    }
+}
+
+</script>
+
+</body>
+</html>
